@@ -29,3 +29,9 @@ See https://render.com/docs/docker and https://render.com/docs/web-services for 
 - assets/jquery.min.js contains the local jQuery library.
 
 This demonstration displays submitted information for the current request. It does not store registrations in a database.
+
+## Deploy on Vercel
+
+Import the GitHub repository into Vercel as a new project. Use the repository root and select Other as the framework preset. The included vercel.json configures the community PHP runtime and the homepage route. Leave build and output settings at their defaults, then deploy.
+
+The PHP runtime is community-maintained. Form submissions display a confirmation and are not stored permanently.
