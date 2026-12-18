@@ -80,11 +80,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <link rel="stylesheet" href="assets/style.css">
     <script src="assets/jquery.min.js" defer></script>
     <script src="assets/app.js" defer></script>
+    <script src="assets/students.js" defer></script>
 </head>
 <body>
 <div class="ambient" aria-hidden="true"></div>
 <header class="topbar">
     <div class="brand"><img src="assets/mark.svg" alt="" width="38" height="38"><span>Registration Form</span></div>
+    <button class="students-trigger top-students" type="button">Registered students</button>
 </header>
 <main class="card">
     <?php if ($submitted): ?>
@@ -145,6 +147,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 </div>
                 <?php endforeach; ?>
             </nav>
+            <button type="button" class="students-trigger side-students">
+                <span aria-hidden="true">☷</span> Registered students <span aria-hidden="true">↗</span>
+            </button>
         </aside>
         <form method="post" action="/" id="registration">
             <div class="form-heading">
@@ -195,6 +200,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </div>
     <?php endif; ?>
 </main>
+<?php if ($submitted): ?>
+<script type="application/json" id="student-record"><?= json_encode([
+    'id' => hash('sha256', $token . json_encode($values)),
+    'name' => $values['name'],
+    'course' => $values['course'],
+    'qualification' => $values['qualification'],
+    'mode' => $values['mode'],
+    'session' => $values['session'],
+], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_INVALID_UTF8_SUBSTITUTE) ?></script>
+<p id="save-status" class="save-status" role="status"></p>
+<?php endif; ?>
+<dialog id="students-dialog" aria-labelledby="students-title">
+    <div class="students-heading">
+        <div><div class="form-kicker"><span class="kicker-line"></span> STUDENT DIRECTORY</div>
+        <h2 id="students-title">Registered students</h2></div>
+        <button type="button" class="close-students" aria-label="Close student directory">×</button>
+    </div>
+    <p class="directory-note">This list is saved only in this browser on this device. It is not shared with other devices.</p>
+    <label for="student-search">Search by name or course</label>
+    <input id="student-search" type="search" placeholder="Search students">
+    <p id="student-count" class="directory-count" aria-live="polite"></p>
+    <div id="student-list" class="student-list"></div>
+</dialog>
 
 </body>
 </html>

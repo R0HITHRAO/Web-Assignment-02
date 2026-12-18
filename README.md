@@ -35,3 +35,9 @@ This demonstration displays submitted information for the current request. It do
 Import the GitHub repository into Vercel as a new project. Use the repository root and select Other as the framework preset. The included vercel.json configures the community PHP runtime and the homepage route. Leave build and output settings at their defaults, then deploy.
 
 The PHP runtime is community-maintained. Form submissions display a confirmation and are not stored permanently.
+
+## Registered students
+
+Use the sidebar's Registered students button to open the searchable directory. Successful submissions save the student's name, course, education level, study mode and preferred session in the current browser's local storage. Contact details and street addresses are not saved to the directory.
+
+The directory is device- and browser-specific. Clearing browser data removes it. A shared directory across devices would require a database and authenticated access.
